@@ -20,4 +20,10 @@ public class OrderController {
         orderMessagingService.sendSimpleOrder(order);
         return ResponseEntity.ok("Order sent successfully. Id:" + order.orderId());
     }
+
+    @PostMapping("/priority")
+    public ResponseEntity<String> sendPriorityOrder(@RequestBody Order order) {
+        orderMessagingService.sendPriorityOrder(order);
+        return ResponseEntity.ok("Priority order sent successfully. Id:" + order.orderId());
+    }
 }

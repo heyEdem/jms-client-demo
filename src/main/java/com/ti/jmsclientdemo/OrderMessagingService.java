@@ -18,4 +18,15 @@ public class OrderMessagingService {
         jmsClient.destination("order-service")
                 .send(order);
     }
+
+    public void sendPriorityOrder(Order order) {
+        logger.info("Sending priority order with QoS settings: {}", order.orderId());
+
+        jmsClient
+                .destination("order-service")
+                .withTimeToLive(300000)
+                .withPriority(9)
+                .withDeliveryDelay(1000)
+                .send(order);
+    }
 }

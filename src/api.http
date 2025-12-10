@@ -8,3 +8,16 @@ Content-Type: application/json
   "status": "PENDING",
   "timestamp": "2024-06-15T10:00:00Z"
 }
+
+
+###
+POST localhost:9000/api/orders/priority
+Content-Type: application/json
+
+{
+  "orderId": "67890",
+  "customerId": "Gadget",
+  "amount": 50,
+  "status": "PENDING",
+  "timestamp": "2024-06-15T11:00:00Z"
+}
